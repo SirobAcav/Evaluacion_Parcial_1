@@ -1,0 +1,53 @@
+@model IEnumerable<Evaluacion_Parcial_1.Models.AsignacionClaseModel>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.ProfesorId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Profesor)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClaseId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Clase)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.ProfesorId)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Profesor)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.ClaseId)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Clase)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.AsignacionId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.AsignacionId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.AsignacionId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
